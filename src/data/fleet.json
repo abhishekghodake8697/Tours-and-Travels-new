@@ -25,7 +25,7 @@
     "name": "Bus",
     "category": "standard",
     "seatingCapacity": 35,
-    "isAc": true,
+    "isAc": false,
     "features": [
       "Sound system",
       "Laser lights",
@@ -38,8 +38,7 @@
     "image": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80",
     "description": "Comfortable 35-seater bus with sound system, laser lights and charging ports. Ideal for group tours, weddings and corporate travel.",
     "badge": "Popular Choice",
-    "customPerKmRate": 40,
-    "dayPackageKmLimit": 300
+    "customPerKmRate": 40
   },
   {
     "id": "tempo-traveller-20",
