@@ -416,11 +416,7 @@ export function EnquiryForm({
             </div>
 
             {/* Action Buttons */}
-            <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10">
-              <div className="text-xs text-slate-400 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Zero database lock-in. Immediate dispatch to booking desk & WhatsApp.</span>
-              </div>
+            <div className="pt-4 flex flex-col sm:flex-row items-center justify-end gap-4 border-t border-white/10">
 
               <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
                 <button
