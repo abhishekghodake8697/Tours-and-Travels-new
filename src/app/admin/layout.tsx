@@ -11,6 +11,7 @@ import {
   Building2,
   Home,
   MessageSquare,
+  FileText,
   LogOut,
   ExternalLink,
   Menu,
@@ -40,6 +41,7 @@ export default function AdminLayout({
     { name: "Rental Services", href: "/admin/services", icon: Briefcase },
     { name: "Business & Contact", href: "/admin/business", icon: Building2 },
     { name: "Home Page Copy", href: "/admin/home", icon: Home },
+    { name: "Billing Terms", href: "/admin/billing-terms", icon: FileText },
     { name: "Customer Leads", href: "/admin/enquiries", icon: MessageSquare },
   ];
 
