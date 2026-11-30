@@ -18,6 +18,7 @@ import {
   Luggage,
 } from "lucide-react";
 import { Bus } from "@/types";
+import { ImageUploadField } from "@/components/admin/ImageUploadField";
 
 export default function AdminFleetPage() {
   const [fleet, setFleet] = useState<Bus[]>([]);
@@ -489,21 +490,12 @@ export default function AdminFleetPage() {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                  Bus Image URL (Unsplash or Local Path) *
-                </label>
-                <input
-                  type="url"
-                  required
-                  placeholder="https://images.unsplash.com/..."
-                  value={formData.image || ""}
-                  onChange={(e) =>
-                    setFormData({ ...formData, image: e.target.value })
-                  }
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
-                />
-              </div>
+              <ImageUploadField
+                label="Bus / Vehicle Photo"
+                required
+                value={formData.image || ""}
+                onChange={(url) => setFormData({ ...formData, image: url })}
+              />
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">

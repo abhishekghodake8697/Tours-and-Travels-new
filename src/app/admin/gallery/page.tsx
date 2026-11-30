@@ -14,6 +14,7 @@ import {
   Calendar,
 } from "lucide-react";
 import { GalleryItem } from "@/types";
+import { ImageUploadField } from "@/components/admin/ImageUploadField";
 
 export default function AdminGalleryPage() {
   const [gallery, setGallery] = useState<GalleryItem[]>([]);
@@ -72,7 +73,11 @@ export default function AdminGalleryPage() {
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.title || !formData.destination || !formData.image) return;
+    if (!formData.title || !formData.destination) return;
+    if (!formData.image) {
+      setErrorMsg("Please upload or enter an image URL before saving.");
+      return;
+    }
     setSaving(true);
     setErrorMsg(null);
 
@@ -305,21 +310,12 @@ export default function AdminGalleryPage() {
                 </select>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                  Image URL (Unsplash or Local Web URL) *
-                </label>
-                <input
-                  type="url"
-                  required
-                  placeholder="https://images.unsplash.com/..."
-                  value={formData.image || ""}
-                  onChange={(e) =>
-                    setFormData({ ...formData, image: e.target.value })
-                  }
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
-                />
-              </div>
+              <ImageUploadField
+                label="Trip Photo"
+                required
+                value={formData.image || ""}
+                onChange={(url) => setFormData({ ...formData, image: url })}
+              />
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
