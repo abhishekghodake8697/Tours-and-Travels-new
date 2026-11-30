@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { repository } from "@/lib/repository";
+import { ExportEnquiriesButton } from "@/components/admin/ExportEnquiriesButton";
 
 export const revalidate = 0;
 
@@ -152,18 +153,21 @@ export default async function AdminDashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left: Recent Customer Enquiries */}
         <div className="lg:col-span-8 glass-panel rounded-3xl p-6 border border-white/10 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-white/10">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
             <div className="flex items-center gap-2 font-extrabold text-base text-white">
               <MessageSquare className="w-4 h-4 text-amber-400" />
               <span>Recent Customer Inquiries ({enquiries.length} Total)</span>
             </div>
-            <Link
-              href="/admin/enquiries"
-              className="text-xs text-amber-400 hover:underline flex items-center gap-1"
-            >
-              <span>View all</span>
-              <ArrowRight className="w-3 h-3" />
-            </Link>
+            <div className="flex items-center gap-3">
+              <ExportEnquiriesButton disabled={enquiries.length === 0} />
+              <Link
+                href="/admin/enquiries"
+                className="text-xs text-amber-400 hover:underline flex items-center gap-1"
+              >
+                <span>View all</span>
+                <ArrowRight className="w-3 h-3" />
+              </Link>
+            </div>
           </div>
 
           {recentEnquiries.length === 0 ? (

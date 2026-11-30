@@ -17,6 +17,7 @@ import {
   Compass,
 } from "lucide-react";
 import { Enquiry } from "@/types";
+import { ExportEnquiriesButton } from "@/components/admin/ExportEnquiriesButton";
 
 export default function AdminEnquiriesPage() {
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
@@ -92,8 +93,9 @@ export default function AdminEnquiriesPage() {
           </p>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex items-center gap-2">
+        {/* Export & Filter Pills */}
+        <div className="flex flex-wrap items-center gap-2">
+          <ExportEnquiriesButton disabled={enquiries.length === 0} />
           {["all", "new", "contacted", "booked", "cancelled"].map((st) => (
             <button
               key={st}
