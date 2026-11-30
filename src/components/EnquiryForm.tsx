@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import confetti from "canvas-confetti";
 import {
   Send,
@@ -20,6 +20,28 @@ import {
 } from "lucide-react";
 import { Bus, BusinessInfo } from "@/types";
 import { getEnquiryWhatsAppUrl } from "@/lib/whatsapp";
+import {
+  SELECT_BUS_EVENT,
+  SelectBusEventDetail,
+  formatBusTypeLabel,
+} from "@/lib/bus-selection";
+
+function resolvePreferredBusType(buses: Bus[], preferred?: string): string {
+  const activeBuses = buses.filter((b) => b.isActive);
+  if (preferred) {
+    const matched = activeBuses.find(
+      (b) =>
+        b.id === preferred ||
+        formatBusTypeLabel(b) === preferred ||
+        b.name === preferred
+    );
+    return matched ? formatBusTypeLabel(matched) : preferred;
+  }
+
+  const defaultBus =
+    activeBuses.find((b) => b.id === "luxury-bus-50") ?? activeBuses[0];
+  return defaultBus ? formatBusTypeLabel(defaultBus) : "Any Suitable Bus";
+}
 
 interface EnquiryFormProps {
   buses: Bus[];
@@ -42,7 +64,7 @@ export function EnquiryForm({
     pickupLocation: "",
     destination: "",
     passengers: 20,
-    busType: defaultSelectedBus || "Luxury Bus",
+    busType: resolvePreferredBusType(buses, defaultSelectedBus),
     tripType: defaultTripType || "outstation",
     approxDistanceKm: 250,
     message: "",
@@ -54,6 +76,28 @@ export function EnquiryForm({
     whatsappUrl: string;
     message: string;
   } | null>(null);
+
+  useEffect(() => {
+    if (!defaultSelectedBus) return;
+    setFormData((prev) => ({
+      ...prev,
+      busType: resolvePreferredBusType(buses, defaultSelectedBus),
+    }));
+  }, [defaultSelectedBus, buses]);
+
+  useEffect(() => {
+    const handleSelectBus = (event: Event) => {
+      const { busId, busType } =
+        (event as CustomEvent<SelectBusEventDetail>).detail || {};
+      if (!busId && !busType) return;
+      const resolved = resolvePreferredBusType(buses, busId || busType);
+      setFormData((prev) => ({ ...prev, busType: resolved }));
+      setSuccessData(null);
+    };
+
+    window.addEventListener(SELECT_BUS_EVENT, handleSelectBus);
+    return () => window.removeEventListener(SELECT_BUS_EVENT, handleSelectBus);
+  }, [buses]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -350,11 +394,14 @@ export function EnquiryForm({
                   <option value="Any Suitable Bus">Any Suitable Bus</option>
                   {buses
                     .filter((b) => b.isActive)
-                    .map((bus) => (
-                      <option key={bus.id} value={bus.name}>
-                        {bus.name} ({bus.seatingCapacity} Seats)
-                      </option>
-                    ))}
+                    .map((bus) => {
+                      const label = formatBusTypeLabel(bus);
+                      return (
+                        <option key={bus.id} value={label}>
+                          {label}
+                        </option>
+                      );
+                    })}
                 </select>
               </div>
 

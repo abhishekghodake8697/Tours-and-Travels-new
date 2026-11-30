@@ -19,6 +19,7 @@ import {
   getBusEnquiryWhatsAppUrl,
   getGeneralWhatsAppUrl,
 } from "@/lib/whatsapp";
+import { dispatchSelectBusForEnquiry } from "@/lib/bus-selection";
 
 interface FleetSectionProps {
   fleet: Bus[];
@@ -145,7 +146,7 @@ function LuxuryBusHero({
         <div className="flex lg:flex-col gap-3 lg:min-w-[200px]">
           <a
             href="#enquiry"
-            onClick={() => onSelectBus?.(bus.name)}
+            onClick={() => dispatchSelectBusForEnquiry(bus, onSelectBus)}
             className="flex-1 lg:flex-none flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-xl shadow-amber-400/30 transition-all hover:scale-[1.02] active:scale-[0.98]"
           >
             <span>Get Quote</span>
@@ -282,7 +283,7 @@ function StandardVehicleCard({
             </a>
             <a
               href="#enquiry"
-              onClick={() => onSelectBus?.(bus.name)}
+              onClick={() => dispatchSelectBusForEnquiry(bus, onSelectBus)}
               className="flex items-center justify-center gap-1 py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-md shadow-amber-400/20 transition-all hover:scale-[1.02]"
             >
               Get Quote
