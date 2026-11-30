@@ -66,7 +66,7 @@ export function EnquiryForm({
     passengers: 20,
     busType: resolvePreferredBusType(buses, defaultSelectedBus),
     tripType: defaultTripType || "outstation",
-    approxDistanceKm: 250,
+    approxDistanceKm: 300,
     message: "",
   });
 
@@ -194,7 +194,7 @@ export function EnquiryForm({
             Request Your Bus Rental Quote
           </h2>
           <p className="text-sm text-slate-300">
-            Tell us your journey itinerary. We will calculate the most cost-effective package (Fixed 250 KM Day Package or Per-KM) with an experienced driver.
+            Tell us your journey itinerary. We will calculate the most cost-effective package (Fixed 300 KM Day Package or Per-KM) with an experienced driver.
           </p>
         </div>
 
@@ -434,7 +434,7 @@ export function EnquiryForm({
                 </label>
                 <input
                   type="number"
-                  placeholder="e.g. 250"
+                  placeholder="e.g. 300"
                   value={formData.approxDistanceKm}
                   onChange={(e) =>
                     setFormData({

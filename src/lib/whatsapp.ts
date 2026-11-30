@@ -75,7 +75,7 @@ export function getCalculatorWhatsAppUrl(
   const cleanPhone = sanitizeWhatsAppNumber(phoneNumber);
   const modelText =
     selectedModel === "day_package"
-      ? "Fixed Day Package (Up to 250 KM)"
+      ? "Fixed Day Package (Up to 300 KM)"
       : "Per-KM Rate";
 
   const message = [

@@ -48,7 +48,7 @@ export default async function HomePage() {
         {/* 4. Services: Local, Outstation, Weddings, Corporate, etc. */}
         <ServicesSection services={services} />
 
-        {/* 5. Rate Card: Per-KM & Fixed 250 KM Day Package + Live Interactive Calculator */}
+        {/* 5. Rate Card: Per-KM & Fixed 300 KM Day Package + Live Interactive Calculator */}
         <RateCardSection rates={rates} buses={fleet} business={business} />
 
         {/* 6. Travel Gallery / Past Trips: Moments, destinations, and modal lightbox */}

@@ -133,7 +133,7 @@ export function FleetCard({
               {bus.customDayPackagePrice ? (
                 <span className="text-lg font-black text-white">
                   ₹{bus.customDayPackagePrice.toLocaleString("en-IN")}
-                  <span className="text-xs font-normal text-slate-400"> / 250 KM Day</span>
+                  <span className="text-xs font-normal text-slate-400"> / 300 KM Day</span>
                 </span>
               ) : (
                 <span className="text-lg font-black text-white">

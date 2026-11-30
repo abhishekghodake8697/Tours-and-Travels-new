@@ -18,7 +18,7 @@
     "id": "service-outstation",
     "title": "Outstation Trips",
     "slug": "outstation-trips",
-    "shortDescription": "Intercity and interstate travel up to 250 KM and beyond with tested highway captains.",
+    "shortDescription": "Intercity and interstate travel up to 300 KM and beyond with tested highway captains.",
     "description": "Explore new destinations, scenic hill stations, and heritage trails with total peace of mind. We take care of state permits, safe speed limits, and route logistics.",
     "icon": "Navigation",
     "highlights": [
@@ -106,14 +106,14 @@
   },
   {
     "id": "service-oneday",
-    "title": "One-Day Trips (Up to 250 KM)",
+    "title": "One-Day Trips (Up to 300 KM)",
     "slug": "one-day-trips",
     "shortDescription": "Quick sunrise-to-sunset escapes with transparent fixed package pricing.",
-    "description": "Designed for our signature 250 KM package. Head out in the morning, explore waterfalls, resorts or theme parks, and return by dinner time without surprise bills.",
+    "description": "Designed for our signature 300 KM package. Head out in the morning, explore waterfalls, resorts or theme parks, and return by dinner time without surprise bills.",
     "icon": "Sun",
     "highlights": [
       "Fixed all-inclusive day package pricing",
-      "Covers up to 250 KM and 12 continuous hours",
+      "Covers up to 300 KM and 12 continuous hours",
       "Pick-up right at your residential society",
       "Zero hidden driver surcharge"
     ],

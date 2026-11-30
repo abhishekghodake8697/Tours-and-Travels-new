@@ -1,6 +1,6 @@
 import { Bus } from "@/types";
 
-export const SELECT_BUS_EVENT = "royalwheels:select-bus-for-enquiry";
+export const SELECT_BUS_EVENT = "prabhas:select-bus-for-enquiry";
 
 export interface SelectBusEventDetail {
   busId: string;

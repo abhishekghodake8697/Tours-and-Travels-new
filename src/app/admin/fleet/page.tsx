@@ -293,7 +293,7 @@ export default function AdminFleetPage() {
                 <div className="text-xs text-slate-300">
                   <span className="text-slate-400">Rate: </span>
                   <strong className="text-white">
-                    ₹{bus.customDayPackagePrice || 5999} / Day (250 KM)
+                    ₹{bus.customDayPackagePrice || 5999} / Day (300 KM)
                   </strong>{" "}
                   • ₹{bus.customPerKmRate || 24}/KM
                 </div>
@@ -455,7 +455,7 @@ export default function AdminFleetPage() {
 
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                    Fixed Day Package (₹ / 250 KM)
+                    Fixed Day Package (₹ / 300 KM)
                   </label>
                   <input
                     type="number"

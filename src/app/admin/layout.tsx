@@ -93,11 +93,11 @@ export default function AdminLayout({
               <div className="w-9 h-9 rounded-xl bg-amber-400 flex items-center justify-center text-slate-950 font-black shadow-md shadow-amber-400/20">
                 <Bus className="w-5 h-5 text-slate-950" />
               </div>
-              <div>
-                <div className="font-extrabold text-sm text-white tracking-tight">
-                  Royal Wheels
+              <div className="min-w-0">
+                <div className="font-extrabold text-sm text-white tracking-tight leading-tight">
+                  Prabhas Tours and Travels
                 </div>
-                <div className="text-[10px] text-amber-400 font-bold uppercase tracking-wider">
+                <div className="text-[10px] text-amber-400 font-bold uppercase tracking-wider mt-0.5">
                   Admin Manager
                 </div>
               </div>

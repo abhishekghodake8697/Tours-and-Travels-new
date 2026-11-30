@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     title: `${business.name} | Premium Bus & Coach Rental with Verified Driver`,
-    description: `${business.tagline}. Reliable bus rentals for local and outstation travel. Fixed day packages up to 250 KM starting at ₹${rates.dayPackagePrice} and per-KM rates from ₹${rates.perKmRate}/KM with experienced commercial chauffeurs.`,
+    description: `${business.tagline}. Reliable bus rentals for local and outstation travel. Fixed day packages up to 300 KM starting at ₹${rates.dayPackagePrice} and per-KM rates from ₹${rates.perKmRate}/KM with experienced commercial chauffeurs.`,
     keywords: [
       "bus rental",
       "bus rental with driver",
@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "mini bus rental",
       "tempo traveller hire",
       "outstation bus hire",
-      "250 km bus package",
+      "300 km bus package",
       "wedding bus rental",
       "corporate bus transportation",
       "tourist coach booking",
@@ -92,8 +92,8 @@ export default async function RootLayout({
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Fixed 250 KM Day Bus Rental Package",
-            description: "Full day 12-hour rental covering up to 250 KM with professional driver.",
+            name: "Fixed 300 KM Day Bus Rental Package",
+            description: "Full day 12-hour rental covering up to 300 KM with professional driver.",
           },
         },
         {
