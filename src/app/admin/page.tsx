@@ -46,13 +46,6 @@ export default async function AdminDashboardPage() {
 
         <div className="flex items-center gap-3">
           <Link
-            href="/admin/rates"
-            className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 rounded-xl shadow-md transition-all hover:scale-[1.02]"
-          >
-            <Tag className="w-3.5 h-3.5" />
-            <span>Update Rates</span>
-          </Link>
-          <Link
             href="/admin/fleet"
             className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-slate-800 hover:bg-slate-700 rounded-xl border border-slate-700 transition-all"
           >

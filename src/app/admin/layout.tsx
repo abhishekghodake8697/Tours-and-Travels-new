@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
-  Tag,
   Bus,
   Image as ImageIcon,
   Briefcase,
@@ -36,7 +35,6 @@ export default function AdminLayout({
 
   const navItems = [
     { name: "Overview", href: "/admin", icon: LayoutDashboard },
-    { name: "Rates & Tariff", href: "/admin/rates", icon: Tag },
     { name: "Fleet Manager", href: "/admin/fleet", icon: Bus },
     { name: "Gallery Moments", href: "/admin/gallery", icon: ImageIcon },
     { name: "Rental Services", href: "/admin/services", icon: Briefcase },
