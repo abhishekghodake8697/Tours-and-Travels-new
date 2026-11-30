@@ -42,7 +42,7 @@ export function EnquiryForm({
     pickupLocation: "",
     destination: "",
     passengers: 20,
-    busType: defaultSelectedBus || "32-Seater Premium Luxury AC Bus",
+    busType: defaultSelectedBus || "Luxury Bus",
     tripType: defaultTripType || "outstation",
     approxDistanceKm: 250,
     message: "",

@@ -61,7 +61,7 @@ export async function POST(request: Request) {
       pickupLocation: pickupLocation.trim(),
       destination: destination.trim(),
       passengers: passengerCount,
-      busType: busType || "Standard AC Coach",
+      busType: busType || "Luxury Bus",
       tripType: tripType || "outstation",
       approxDistanceKm: distance,
       message: (message || "").trim(),

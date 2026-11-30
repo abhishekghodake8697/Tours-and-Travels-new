@@ -5,12 +5,8 @@ import {
   Calculator,
   Compass,
   MessageCircle,
-  HelpCircle,
   AlertCircle,
-  Sparkles,
-  Check,
   ChevronRight,
-  TrendingDown,
 } from "lucide-react";
 import { RateConfig, Bus, BusinessInfo } from "@/types";
 import { calculateTripFares } from "@/lib/calculator";
@@ -27,35 +23,30 @@ export function FareCalculator({
   buses,
   business,
 }: FareCalculatorProps) {
+  // Default to luxury bus (50-seat)
+  const activeBuses = buses.filter((b) => b.isActive);
+  const luxuryBusId =
+    activeBuses.find((b) => b.id === "luxury-bus-50")?.id ??
+    activeBuses[0]?.id ??
+    "";
+
   const [distanceKm, setDistanceKm] = useState<number>(300);
-  const [selectedModel, setSelectedModel] = useState<"day_package" | "per_km">(
-    "day_package"
-  );
-  const [selectedBusId, setSelectedBusId] = useState<string>("all");
+  const [selectedBusId, setSelectedBusId] = useState<string>(luxuryBusId);
 
-  const selectedBus = buses.find((b) => b.id === selectedBusId);
-
+  const selectedBus = activeBuses.find((b) => b.id === selectedBusId);
   const customPerKm = selectedBus?.customPerKmRate;
-  const customDayPackage = selectedBus?.customDayPackagePrice;
 
-  const calculation = calculateTripFares(
-    distanceKm,
-    rates,
-    customPerKm,
-    customDayPackage
-  );
+  // We pass undefined for customDayPackagePrice as we no longer use that model
+  const calculation = calculateTripFares(distanceKm, rates, customPerKm, undefined);
 
   const presets = [100, 180, 300, 400, 500];
 
-  const estimatedTotal =
-    selectedModel === "day_package"
-      ? calculation.dayPackage.estimatedTotal
-      : calculation.perKm.estimatedTotal;
+  const estimatedTotal = calculation.perKm.estimatedTotal;
 
   const waEstimateUrl = getCalculatorWhatsAppUrl(
     business.whatsapp,
     distanceKm,
-    selectedModel,
+    "per_km",
     estimatedTotal,
     selectedBus?.name
   );
@@ -65,6 +56,7 @@ export function FareCalculator({
       {/* Decorative Glow */}
       <div className="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
+      {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 text-xs font-bold uppercase tracking-wider mb-2">
@@ -75,28 +67,26 @@ export function FareCalculator({
             Plan Your Journey Cost
           </h3>
           <p className="text-sm text-slate-300 mt-1">
-            Slide the distance or enter your kilometers to view instant transparent estimates for both pricing models.
+            Select your vehicle and enter distance to get an instant per-KM fare estimate.
           </p>
         </div>
 
-        {/* Bus Model Selector */}
+        {/* Bus Selector — mandatory, defaults to Luxury Bus */}
         <div className="shrink-0">
           <label className="block text-xs font-semibold text-slate-400 mb-1.5">
-            Select Bus Category (Optional)
+            Select Vehicle <span className="text-amber-400">*</span>
           </label>
           <select
             value={selectedBusId}
             onChange={(e) => setSelectedBusId(e.target.value)}
-            className="w-full sm:w-auto bg-slate-800 text-white border border-slate-700 rounded-xl px-3.5 py-2 text-sm font-medium focus:ring-2 focus:ring-amber-400 focus:outline-none"
+            required
+            className="w-full sm:w-auto bg-slate-800 text-white border border-amber-400/40 rounded-xl px-3.5 py-2 text-sm font-medium focus:ring-2 focus:ring-amber-400 focus:outline-none"
           >
-            <option value="all">Standard Fleet Average</option>
-            {buses
-              .filter((b) => b.isActive)
-              .map((bus) => (
-                <option key={bus.id} value={bus.id}>
-                  {bus.name} ({bus.seatingCapacity} Seats)
-                </option>
-              ))}
+            {activeBuses.map((bus) => (
+              <option key={bus.id} value={bus.id}>
+                {bus.name} ({bus.seatingCapacity} Seats) — ₹{bus.customPerKmRate}/km
+              </option>
+            ))}
           </select>
         </div>
       </div>
@@ -106,7 +96,7 @@ export function FareCalculator({
         <div className="flex items-center justify-between">
           <label className="text-sm font-bold text-slate-200 flex items-center gap-2">
             <Compass className="w-4 h-4 text-amber-400" />
-            <span>Approximate Trip Distance (Round-trip / Garage-to-Garage)</span>
+            <span>Approximate Trip Distance (Parking to Parking)</span>
           </label>
           <div className="flex items-center gap-1.5 bg-slate-800/90 border border-amber-400/30 px-3.5 py-1.5 rounded-xl">
             <input
@@ -153,142 +143,56 @@ export function FareCalculator({
         </div>
       </div>
 
-      {/* Pricing Models Comparison Tabs */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-        {/* Model 1: Fixed Day Package */}
-        <div
-          onClick={() => setSelectedModel("day_package")}
-          className={`relative p-5 rounded-2xl cursor-pointer transition-all border ${
-            selectedModel === "day_package"
-              ? "bg-slate-800/90 border-amber-400 shadow-xl shadow-amber-500/10"
-              : "bg-slate-900/60 border-slate-800 hover:border-slate-700"
-          }`}
-        >
-          {distanceKm <= rates.dayPackageKmLimit && (
-            <div className="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-extrabold uppercase tracking-wide flex items-center gap-1 shadow-md">
-              <TrendingDown className="w-3 h-3" />
-              Best Value for &lt;= 300 KM
-            </div>
-          )}
+      {/* Per-KM Fare Breakdown */}
+      <div className="bg-slate-800/60 border border-amber-400/20 rounded-2xl p-5 space-y-3">
+        <div className="flex items-center justify-between mb-1">
+          <h4 className="font-extrabold text-white text-base">
+            Per-KM Fare Breakdown
+          </h4>
+          <span className="text-xs px-2 py-0.5 rounded bg-white/5 text-slate-300 font-semibold">
+            Min {rates.perKmMinDistance} KM / Day
+          </span>
+        </div>
 
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2">
-              <div
-                className={`w-5 h-5 rounded-full flex items-center justify-center border ${
-                  selectedModel === "day_package"
-                    ? "bg-amber-400 border-amber-400 text-slate-950"
-                    : "border-slate-600"
-                }`}
-              >
-                {selectedModel === "day_package" && <Check className="w-3.5 h-3.5 stroke-[3]" />}
-              </div>
-              <h4 className="font-extrabold text-white text-base">
-                Fixed Day Package
-              </h4>
-            </div>
-            <span className="text-xs px-2 py-0.5 rounded bg-white/5 text-amber-300 font-semibold">
-              Up to 300 KM & 12 Hrs
+        <div className="space-y-2 text-xs text-slate-300 pb-3 border-b border-white/5">
+          <div className="flex justify-between">
+            <span>Rate per KM:</span>
+            <span className="font-bold text-white">
+              ₹{calculation.perKm.ratePerKm} / KM
             </span>
           </div>
-
-          <div className="space-y-1.5 text-xs text-slate-300 pb-3 border-b border-white/5">
-            <div className="flex justify-between">
-              <span>Base Day Package (300 KM):</span>
-              <span className="font-bold text-white">
-                ₹{calculation.dayPackage.basePackagePrice.toLocaleString("en-IN")}
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span>Driver Allowance:</span>
-              <span className="text-emerald-400 font-semibold">Included</span>
-            </div>
-            {calculation.dayPackage.extraKm > 0 && (
-              <div className="flex justify-between text-amber-400">
-                <span>Extra KM ({calculation.dayPackage.extraKm} KM @ ₹{calculation.dayPackage.extraKmRate}/km):</span>
-                <span className="font-bold">
-                  +₹{calculation.dayPackage.extraKmCost.toLocaleString("en-IN")}
-                </span>
-              </div>
-            )}
-          </div>
-
-          <div className="flex items-baseline justify-between pt-3">
-            <span className="text-xs text-slate-400 font-medium">
-              Estimated Total
+          <div className="flex justify-between">
+            <span>Billable Distance:</span>
+            <span>
+              {calculation.perKm.billableKm} KM{" "}
+              {calculation.perKm.minApplied && (
+                <span className="text-amber-400 text-[10px]">(Min applied)</span>
+              )}
             </span>
-            <span className="text-2xl font-black text-white">
-              ₹{calculation.dayPackage.estimatedTotal.toLocaleString("en-IN")}
+          </div>
+          <div className="flex justify-between font-semibold text-sm text-slate-200 pt-1">
+            <span>Subtotal ({calculation.perKm.billableKm} KM × ₹{calculation.perKm.ratePerKm}):</span>
+            <span className="text-white">
+              ₹{calculation.perKm.subtotal.toLocaleString("en-IN")}
             </span>
           </div>
         </div>
 
-        {/* Model 2: Per KM Rate */}
-        <div
-          onClick={() => setSelectedModel("per_km")}
-          className={`relative p-5 rounded-2xl cursor-pointer transition-all border ${
-            selectedModel === "per_km"
-              ? "bg-slate-800/90 border-amber-400 shadow-xl shadow-amber-500/10"
-              : "bg-slate-900/60 border-slate-800 hover:border-slate-700"
-          }`}
-        >
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2">
-              <div
-                className={`w-5 h-5 rounded-full flex items-center justify-center border ${
-                  selectedModel === "per_km"
-                    ? "bg-amber-400 border-amber-400 text-slate-950"
-                    : "border-slate-600"
-                }`}
-              >
-                {selectedModel === "per_km" && <Check className="w-3.5 h-3.5 stroke-[3]" />}
-              </div>
-              <h4 className="font-extrabold text-white text-base">
-                Per-KM Billing Model
-              </h4>
-            </div>
-            <span className="text-xs px-2 py-0.5 rounded bg-white/5 text-slate-300 font-semibold">
-              Min {rates.perKmMinDistance} KM / Day
-            </span>
-          </div>
-
-          <div className="space-y-1.5 text-xs text-slate-300 pb-3 border-b border-white/5">
-            <div className="flex justify-between">
-              <span>Rate per KM:</span>
-              <span className="font-bold text-white">₹{calculation.perKm.ratePerKm} / KM</span>
-            </div>
-            <div className="flex justify-between">
-              <span>Billable Distance:</span>
-              <span>
-                {calculation.perKm.billableKm} KM{" "}
-                {calculation.perKm.minApplied && (
-                  <span className="text-amber-400 text-[10px]">(Min applied)</span>
-                )}
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span>Driver Allowance:</span>
-              <span className="font-semibold text-slate-200">
-                +₹{calculation.perKm.driverAllowance}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-baseline justify-between pt-3">
-            <span className="text-xs text-slate-400 font-medium">
-              Estimated Total
-            </span>
-            <span className="text-2xl font-black text-white">
-              ₹{calculation.perKm.estimatedTotal.toLocaleString("en-IN")}
-            </span>
-          </div>
+        <div className="flex items-baseline justify-between pt-1">
+          <span className="text-xs text-slate-400 font-medium">
+            Estimated Total
+          </span>
+          <span className="text-2xl font-black text-white">
+            ₹{calculation.perKm.estimatedTotal.toLocaleString("en-IN")}
+          </span>
         </div>
       </div>
 
-      {/* Selected Total & Booking Call to Action */}
+      {/* CTA Bar */}
       <div className="mt-6 p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 via-amber-400/5 to-transparent border border-amber-400/30 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="space-y-1 text-center sm:text-left">
           <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
-            Estimated Quote for {distanceKm} KM ({selectedModel === "day_package" ? "Fixed Day Package" : "Per-KM Model"})
+            Estimated Quote for {distanceKm} KM — {selectedBus?.name ?? "Vehicle"}
           </div>
           <div className="text-3xl font-black text-white flex items-center justify-center sm:justify-start gap-2">
             <span>₹{estimatedTotal.toLocaleString("en-IN")}</span>

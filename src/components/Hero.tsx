@@ -83,7 +83,7 @@ export function Hero({ business, homeContent }: HeroProps) {
               <div className="bg-white/5 border border-white/10 rounded-xl p-3 text-left backdrop-blur-sm">
                 <div className="flex items-center gap-1.5 text-amber-400 text-xs font-bold uppercase tracking-wider mb-1">
                   <Compass className="w-3.5 h-3.5" />
-                  <span>Up to 250 KM</span>
+                  <span>Up to 300 KM</span>
                 </div>
                 <div className="text-sm font-bold text-white">Day Packages</div>
                 <div className="text-xs text-slate-400">12-hr single day trips</div>
@@ -163,7 +163,7 @@ export function Hero({ business, homeContent }: HeroProps) {
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-white block">Fixed 250 KM Day Package</strong>
+                    <strong className="text-white block">Fixed 300 KM Day Package</strong>
                     <span>Ideal for one-day group trips without surprise mileage math.</span>
                   </div>
                 </div>
@@ -171,8 +171,8 @@ export function Hero({ business, homeContent }: HeroProps) {
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-white block">Clean & Hygienic AC Fleet</strong>
-                    <span>Deep cleaned before every pickup. Reclining plush seats.</span>
+                    <strong className="text-white block">Clean & Hygienic Non-AC Fleet</strong>
+                    <span>Deep cleaned before every pickup. Well-ventilated plush seats.</span>
                   </div>
                 </div>
               </div>

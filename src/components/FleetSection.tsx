@@ -101,7 +101,7 @@ function LuxuryBusHero({
                 {bus.seatingCapacity} Seats
               </span>
               <span className="text-slate-400 text-sm">·</span>
-              <span className="text-slate-300 text-sm">AC</span>
+              <span className="text-slate-300 text-sm">Non-AC</span>
             </div>
           </div>
 
@@ -211,8 +211,8 @@ function StandardVehicleCard({
           ) : (
             <span />
           )}
-          <span className="px-2.5 py-1 rounded-full bg-sky-500/80 text-white text-xs font-bold backdrop-blur-sm border border-sky-400/30">
-            AC
+          <span className="px-2.5 py-1 rounded-full bg-slate-700/80 text-slate-200 text-xs font-bold backdrop-blur-sm border border-slate-600/30">
+            Non-AC
           </span>
         </div>
 
@@ -316,7 +316,7 @@ export function FleetSection({
           Choose Your Perfect Ride
         </h2>
         <p className="text-sm sm:text-base text-slate-300">
-          From premium tempo travellers to our flagship luxury bus — every vehicle comes with a verified driver, AC, and guaranteed comfort.
+          From premium tempo travellers to our flagship luxury bus — every vehicle comes with a verified driver and guaranteed comfort.
         </p>
       </div>
 

@@ -29,12 +29,12 @@ export function calculateTripFares(
 ): CalculationResult {
   const km = Math.max(1, Math.round(distanceKm));
 
-  // 1. Per KM Model
+  // 1. Per KM Model (driver allowance already included in per-km rate)
   const ratePerKm = customPerKmRate || rates.perKmRate;
   const billableKm = Math.max(km, rates.perKmMinDistance);
   const minApplied = km < rates.perKmMinDistance;
   const perKmSubtotal = billableKm * ratePerKm;
-  const perKmTotal = perKmSubtotal + rates.driverAllowancePerDay;
+  const perKmTotal = perKmSubtotal; // driver cost included in rate
 
   // 2. Fixed Day Package Model (250 KM base limit)
   const basePackagePrice = customDayPackagePrice || rates.dayPackagePrice;
@@ -49,7 +49,7 @@ export function calculateTripFares(
       billableKm,
       ratePerKm,
       subtotal: perKmSubtotal,
-      driverAllowance: rates.driverAllowancePerDay,
+      driverAllowance: 0, // included in per-km rate
       estimatedTotal: perKmTotal,
       minApplied,
     },
