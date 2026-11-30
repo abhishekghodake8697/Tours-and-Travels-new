@@ -16,5 +16,14 @@
     "role": "admin",
     "createdAt": "2026-11-27T15:34:48.021Z",
     "isActive": true
+  },
+  {
+    "id": "admin-1796058847942",
+    "username": "prayagmore",
+    "passwordHash": "Prayag@123",
+    "displayName": "Prayag More",
+    "role": "admin",
+    "createdAt": "2026-11-30T17:14:07.943Z",
+    "isActive": true
   }
 ]
