@@ -1,5 +1,21 @@
 [
   {
+    "name": "Abhishek Ghodake",
+    "phone": "7875652555",
+    "email": "abhishekghodake8697@gmail.com",
+    "travelDate": "2027-10-01",
+    "pickupLocation": "Nashik",
+    "destination": "Thane",
+    "passengers": 20,
+    "busType": "Luxury Bus (50 Seats)",
+    "tripType": "outstation",
+    "approxDistanceKm": 250,
+    "message": "low budget amanda",
+    "id": "enq-1796057297486-723",
+    "createdAt": "2026-11-30T16:48:17.486Z",
+    "status": "new"
+  },
+  {
     "name": "Abhishek",
     "phone": "9370475991",
     "email": "ghodakeabhi123@gmail.com",
