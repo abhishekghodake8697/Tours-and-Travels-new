@@ -23,17 +23,18 @@ export function FareCalculator({
   buses,
   business,
 }: FareCalculatorProps) {
-  // Default to luxury bus (50-seat)
+  // Default to luxury bus (50-seat) or first available vehicle
   const activeBuses = buses.filter((b) => b.isActive);
   const luxuryBusId =
     activeBuses.find((b) => b.id === "luxury-bus-50")?.id ??
     activeBuses[0]?.id ??
+    buses[0]?.id ??
     "";
 
   const [distanceKm, setDistanceKm] = useState<number>(300);
   const [selectedBusId, setSelectedBusId] = useState<string>(luxuryBusId);
 
-  const selectedBus = activeBuses.find((b) => b.id === selectedBusId);
+  const selectedBus = buses.find((b) => b.id === selectedBusId);
   const customPerKm = selectedBus?.customPerKmRate;
 
   // We pass undefined for customDayPackagePrice as we no longer use that model
@@ -82,9 +83,12 @@ export function FareCalculator({
             required
             className="w-full sm:w-auto bg-slate-800 text-white border border-amber-400/40 rounded-xl px-3.5 py-2 text-sm font-medium focus:ring-2 focus:ring-amber-400 focus:outline-none"
           >
-            {activeBuses.map((bus) => (
-              <option key={bus.id} value={bus.id}>
-                {bus.name} ({bus.seatingCapacity} Seats) — ₹{bus.customPerKmRate}/km
+            {buses.map((bus) => (
+              <option key={bus.id} value={bus.id} disabled={!bus.isActive}>
+                {bus.name} ({bus.seatingCapacity} Seats) —{" "}
+                {bus.isActive
+                  ? `₹${bus.customPerKmRate}/km`
+                  : `₹${bus.customPerKmRate}/km (Not Available Now)`}
               </option>
             ))}
           </select>

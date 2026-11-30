@@ -392,16 +392,15 @@ export function EnquiryForm({
                   className="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                 >
                   <option value="Any Suitable Bus">Any Suitable Bus</option>
-                  {buses
-                    .filter((b) => b.isActive)
-                    .map((bus) => {
-                      const label = formatBusTypeLabel(bus);
-                      return (
-                        <option key={bus.id} value={label}>
-                          {label}
-                        </option>
-                      );
-                    })}
+                  {buses.map((bus) => {
+                    const label = formatBusTypeLabel(bus);
+                    return (
+                      <option key={bus.id} value={label} disabled={!bus.isActive}>
+                        {label}
+                        {bus.isActive ? "" : " (Not Available Now)"}
+                      </option>
+                    );
+                  })}
                 </select>
               </div>
 

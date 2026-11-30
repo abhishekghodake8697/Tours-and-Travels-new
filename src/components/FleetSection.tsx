@@ -12,6 +12,7 @@ import {
   Tv2,
   BedDouble,
   Plug,
+  Ban,
   Bus as BusIcon,
 } from "lucide-react";
 import { Bus, BusinessInfo } from "@/types";
@@ -45,6 +46,36 @@ function getFeatureIcon(feat: string) {
   );
 }
 
+function UnavailableBadge({ className = "" }: { className?: string }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/95 border border-slate-500/60 text-slate-200 text-xs font-bold tracking-wide shadow-md ${className}`}
+    >
+      <Ban className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+      <span>Not Available Now</span>
+    </span>
+  );
+}
+
+function UnavailableActionButton({
+  className = "",
+  iconClassName = "w-3.5 h-3.5",
+}: {
+  className?: string;
+  iconClassName?: string;
+}) {
+  return (
+    <button
+      type="button"
+      disabled
+      className={`flex items-center justify-center rounded-xl bg-slate-800/90 border border-slate-700 text-slate-300 font-bold cursor-not-allowed ${className}`}
+    >
+      <Ban className={`text-slate-400 shrink-0 ${iconClassName}`} />
+      <span>Not Available Now</span>
+    </button>
+  );
+}
+
 function LuxuryBusHero({
   bus,
   business,
@@ -54,6 +85,7 @@ function LuxuryBusHero({
   business: BusinessInfo;
   onSelectBus?: (name: string) => void;
 }) {
+  const isUnavailable = !bus.isActive;
   const waUrl = getBusEnquiryWhatsAppUrl(
     business.whatsapp,
     bus.name,
@@ -61,7 +93,13 @@ function LuxuryBusHero({
   );
 
   return (
-    <div className="relative rounded-3xl overflow-hidden border border-amber-400/40 shadow-2xl shadow-amber-500/20 group">
+    <div
+      className={`relative rounded-3xl overflow-hidden border shadow-2xl transition-all duration-300 ${
+        isUnavailable
+          ? "border-white/10 opacity-65 grayscale select-none"
+          : "border-amber-400/40 shadow-amber-500/20 group"
+      }`}
+    >
       {/* Background image */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -69,7 +107,11 @@ function LuxuryBusHero({
           alt={bus.name}
           fill
           sizes="100vw"
-          className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+          className={`object-cover object-center ${
+            isUnavailable
+              ? ""
+              : "group-hover:scale-105 transition-transform duration-700"
+          }`}
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0b132b]/95 via-[#0b132b]/75 to-[#0b132b]/30" />
@@ -81,14 +123,28 @@ function LuxuryBusHero({
         {/* Left: Details */}
         <div className="flex-1 space-y-5">
           {/* Badge */}
-          <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-black tracking-wide shadow-lg">
-              <Sparkles className="w-3 h-3 fill-slate-950" />
+          <div className="flex flex-wrap items-center gap-3">
+            <span
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black tracking-wide shadow-lg ${
+                isUnavailable
+                  ? "bg-slate-700 text-slate-300"
+                  : "bg-amber-400 text-slate-950"
+              }`}
+            >
+              <Sparkles
+                className={`w-3 h-3 ${
+                  isUnavailable ? "fill-slate-300" : "fill-slate-950"
+                }`}
+              />
               {bus.badge ?? "Flagship Luxury"}
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
-              Driver Included
-            </span>
+            {isUnavailable ? (
+              <UnavailableBadge />
+            ) : (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+                Driver Included
+              </span>
+            )}
           </div>
 
           {/* Title & capacity */}
@@ -97,8 +153,16 @@ function LuxuryBusHero({
               {bus.name}
             </h3>
             <div className="flex items-center gap-2 mt-2">
-              <Users className="w-4 h-4 text-amber-400" />
-              <span className="text-amber-400 font-bold">
+              <Users
+                className={`w-4 h-4 ${
+                  isUnavailable ? "text-slate-400" : "text-amber-400"
+                }`}
+              />
+              <span
+                className={`font-bold ${
+                  isUnavailable ? "text-slate-300" : "text-amber-400"
+                }`}
+              >
                 {bus.seatingCapacity} Seats
               </span>
               <span className="text-slate-400 text-sm">·</span>
@@ -130,7 +194,11 @@ function LuxuryBusHero({
               <div className="text-xs text-slate-400 mt-0.5">Per KM Rate</div>
             </div>
             <div className="bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-center">
-              <div className="text-2xl font-black text-amber-400">
+              <div
+                className={`text-2xl font-black ${
+                  isUnavailable ? "text-slate-300" : "text-amber-400"
+                }`}
+              >
                 300 KM
               </div>
               <div className="text-xs text-slate-400 mt-0.5">Day Package Limit</div>
@@ -144,23 +212,32 @@ function LuxuryBusHero({
 
         {/* Right: CTA */}
         <div className="flex lg:flex-col gap-3 lg:min-w-[200px]">
-          <a
-            href="#enquiry"
-            onClick={() => dispatchSelectBusForEnquiry(bus, onSelectBus)}
-            className="flex-1 lg:flex-none flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-xl shadow-amber-400/30 transition-all hover:scale-[1.02] active:scale-[0.98]"
-          >
-            <span>Get Quote</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
-          <a
-            href={waUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 lg:flex-none flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-bold text-sm transition-all"
-          >
-            <MessageCircle className="w-4 h-4 fill-current" />
-            <span>WhatsApp</span>
-          </a>
+          {isUnavailable ? (
+            <UnavailableActionButton
+              className="flex-1 lg:flex-none gap-2 py-3.5 px-6 text-sm"
+              iconClassName="w-4 h-4"
+            />
+          ) : (
+            <>
+              <a
+                href="#enquiry"
+                onClick={() => dispatchSelectBusForEnquiry(bus, onSelectBus)}
+                className="flex-1 lg:flex-none flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-xl shadow-amber-400/30 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              >
+                <span>Get Quote</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 lg:flex-none flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-bold text-sm transition-all"
+              >
+                <MessageCircle className="w-4 h-4 fill-current" />
+                <span>WhatsApp</span>
+              </a>
+            </>
+          )}
         </div>
       </div>
     </div>
@@ -176,6 +253,7 @@ function StandardVehicleCard({
   business: BusinessInfo;
   onSelectBus?: (name: string) => void;
 }) {
+  const isUnavailable = !bus.isActive;
   const waUrl = getBusEnquiryWhatsAppUrl(
     business.whatsapp,
     bus.name,
@@ -190,7 +268,13 @@ function StandardVehicleCard({
         : `${bus.seatingCapacity} Seat`;
 
   return (
-    <div className="glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-amber-400/40 transition-all duration-300 hover:shadow-2xl hover:shadow-amber-500/10 flex flex-col group">
+    <div
+      className={`glass-panel rounded-3xl overflow-hidden border transition-all duration-300 flex flex-col ${
+        isUnavailable
+          ? "border-white/10 opacity-65 grayscale select-none"
+          : "border-white/10 hover:border-amber-400/40 hover:shadow-2xl hover:shadow-amber-500/10 group"
+      }`}
+    >
       {/* Image */}
       <div className="relative h-52 w-full overflow-hidden bg-slate-900 shrink-0">
         <Image
@@ -198,13 +282,25 @@ function StandardVehicleCard({
           alt={bus.name}
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+          className={`object-cover object-center ${
+            isUnavailable
+              ? ""
+              : "group-hover:scale-105 transition-transform duration-500"
+          }`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
+        <div
+          className={`absolute inset-0 ${
+            isUnavailable
+              ? "bg-slate-950/60"
+              : "bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"
+          }`}
+        />
 
         {/* Badges */}
-        <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-          {bus.badge ? (
+        <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+          {isUnavailable ? (
+            <UnavailableBadge />
+          ) : bus.badge ? (
             <span className="px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-black flex items-center gap-1 shadow-md">
               <Sparkles className="w-3 h-3 fill-slate-950" />
               {bus.badge}
@@ -219,9 +315,17 @@ function StandardVehicleCard({
 
         {/* Seat count */}
         <div className="absolute bottom-3 left-3">
-          <span className="px-3 py-1 rounded-full bg-emerald-500/90 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow-md backdrop-blur-sm">
+          <span
+            className={`px-3 py-1 rounded-full text-xs font-extrabold flex items-center gap-1.5 shadow-md backdrop-blur-sm ${
+              isUnavailable
+                ? "bg-slate-800/90 text-slate-300 border border-slate-600/50"
+                : "bg-emerald-500/90 text-slate-950"
+            }`}
+          >
             <Users className="w-3.5 h-3.5 stroke-[2.5]" />
-            {label} · Driver Included
+            {isUnavailable
+              ? `${label} · Not Available Now`
+              : `${label} · Driver Included`}
           </span>
         </div>
       </div>
@@ -230,7 +334,11 @@ function StandardVehicleCard({
       <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
         <div className="space-y-3">
           <div>
-            <h3 className="text-xl font-black text-white group-hover:text-amber-400 transition-colors">
+            <h3
+              className={`text-xl font-black text-white transition-colors ${
+                isUnavailable ? "" : "group-hover:text-amber-400"
+              }`}
+            >
               {bus.name}
               <span className="ml-2 text-sm font-normal text-slate-400">
                 ({bus.seatingCapacity} Seats)
@@ -261,7 +369,11 @@ function StandardVehicleCard({
                 <span className="text-xs font-normal text-slate-400">/km</span>
               </div>
               {(bus as Bus & { dayPackageKmLimit?: number | null }).dayPackageKmLimit ? (
-                <div className="text-xs text-amber-400 font-semibold">
+                <div
+                  className={`text-xs font-semibold ${
+                    isUnavailable ? "text-slate-400" : "text-amber-400"
+                  }`}
+                >
                   Day pkg: 300 km
                 </div>
               ) : null}
@@ -271,25 +383,29 @@ function StandardVehicleCard({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition-all"
-            >
-              <MessageCircle className="w-3.5 h-3.5 fill-current" />
-              WhatsApp
-            </a>
-            <a
-              href="#enquiry"
-              onClick={() => dispatchSelectBusForEnquiry(bus, onSelectBus)}
-              className="flex items-center justify-center gap-1 py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-md shadow-amber-400/20 transition-all hover:scale-[1.02]"
-            >
-              Get Quote
-              <ArrowRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
+          {isUnavailable ? (
+            <UnavailableActionButton className="w-full gap-1.5 py-2.5 px-3 text-xs" />
+          ) : (
+            <div className="grid grid-cols-2 gap-2">
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition-all"
+              >
+                <MessageCircle className="w-3.5 h-3.5 fill-current" />
+                WhatsApp
+              </a>
+              <a
+                href="#enquiry"
+                onClick={() => dispatchSelectBusForEnquiry(bus, onSelectBus)}
+                className="flex items-center justify-center gap-1 py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-md shadow-amber-400/20 transition-all hover:scale-[1.02]"
+              >
+                Get Quote
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -301,9 +417,8 @@ export function FleetSection({
   business,
   onSelectBus,
 }: FleetSectionProps) {
-  const activeBuses = fleet.filter((b) => b.isActive);
-  const luxuryBus = activeBuses.find((b) => b.id === "luxury-bus-50");
-  const otherBuses = activeBuses.filter((b) => b.id !== "luxury-bus-50");
+  const luxuryBus = fleet.find((b) => b.id === "luxury-bus-50");
+  const otherBuses = fleet.filter((b) => b.id !== "luxury-bus-50");
 
   return (
     <section id="fleet" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
