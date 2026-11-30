@@ -2,9 +2,9 @@
   "currency": "₹",
   "perKmRate": 40,
   "perKmMinDistance": 300,
-  "dayPackagePrice": 6299,
+  "dayPackagePrice": 7500,
   "dayPackageKmLimit": 300,
-  "extraKmRate": 26,
+  "extraKmRate": 25,
   "driverAllowancePerDay": 500,
   "nightHaltCharge": 700,
   "terms": [
