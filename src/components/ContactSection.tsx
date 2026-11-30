@@ -17,8 +17,46 @@ interface ContactSectionProps {
   business: BusinessInfo;
 }
 
+// Resolved Google Maps Place CID for https://maps.app.goo.gl/YVNNeNRHrNWVykj3A
+const DEFAULT_GARAGE_EMBED_URL =
+  "https://maps.google.com/maps?cid=5910176526214198662&hl=en&z=15&output=embed";
+
+function getGoogleMapsEmbedUrl(business: BusinessInfo): string {
+  const url = business.googleMapsUrl || "";
+
+  if (url.includes("output=embed") || url.includes("/maps/embed")) {
+    return url;
+  }
+
+  if (url.includes("YVNNeNRHrNWVykj3A")) {
+    return DEFAULT_GARAGE_EMBED_URL;
+  }
+
+  // Extract Place CID if a full Google Maps Place URL is saved in admin
+  const hexCidMatch = url.match(/!1s0x[0-9a-fA-F]+:0x([0-9a-fA-F]+)/);
+  if (hexCidMatch?.[1]) {
+    try {
+      const cid = BigInt(`0x${hexCidMatch[1]}`).toString();
+      return `https://maps.google.com/maps?cid=${cid}&hl=en&z=15&output=embed`;
+    } catch {
+      // Fall through to coordinate/address fallback
+    }
+  }
+
+  const coordsMatch = url.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+  if (coordsMatch) {
+    return `https://maps.google.com/maps?q=${coordsMatch[1]},${coordsMatch[2]}&z=15&output=embed`;
+  }
+
+  const query = encodeURIComponent(
+    `${business.name}, ${business.address}, ${business.city}, ${business.state} ${business.pincode}`
+  );
+  return `https://maps.google.com/maps?q=${query}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+}
+
 export function ContactSection({ business }: ContactSectionProps) {
   const waUrl = getGeneralWhatsAppUrl(business.whatsapp, business.name);
+  const mapEmbedUrl = getGoogleMapsEmbedUrl(business);
 
   return (
     <section id="contact" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -173,8 +211,8 @@ export function ContactSection({ business }: ContactSectionProps) {
             {/* Interactive Map Embed */}
             <div className="h-64 w-full rounded-2xl overflow-hidden border border-white/10 relative">
               <iframe
-                title="Office Location Map"
-                src="https://maps.google.com/maps?q=Bengaluru&t=&z=12&ie=UTF8&iwloc=&output=embed"
+                title={`${business.name} Garage Location Map`}
+                src={mapEmbedUrl}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
